@@ -97,7 +97,11 @@ internal object BeståendeAndelerBeregner {
             }
             return NyAndelSkriverOver
         }
-        if (forrige.tom > ny.tom) {
+        val nySluttmåned = ny.tom ?: return NyAndelSkriverOver
+
+        val forrigeAndelLøperUtenSluttmåned = forrige.tom == null
+        val nyAndelSlutterTidligere = forrige.tom != null && nySluttmåned < forrige.tom
+        if (forrigeAndelLøperUtenSluttmåned || nyAndelSlutterTidligere) {
             val opphørsdato =
                 if (nyNeste == null || nyNeste.fom != ny.tom.plusMonths(1) || nyNeste.beløp == 0) {
                     ny.tom.plusMonths(1)
