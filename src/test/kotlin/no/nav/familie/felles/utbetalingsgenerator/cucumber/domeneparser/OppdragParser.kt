@@ -20,7 +20,7 @@ object OppdragParser {
     }
 
     private fun parseAndelder(
-        rader: List<Map<String, String>>,
+        rader: List<Map<String?, String?>>,
         forrigeAndelId: Long,
     ): List<AndelData> {
         val erUtenAndeler = (parseValgfriBoolean(DomenebegrepAndeler.UTEN_ANDELER, rader.first()) ?: false)
@@ -33,7 +33,7 @@ object OppdragParser {
     }
 
     private fun mapAndelTilkjentYtelse(
-        rad: Map<String, String>,
+        rad: Map<String?, String?>,
         andelId: Long,
     ): AndelData {
         val ytelseType = parseValgfriEnum(DomenebegrepAndeler.YTELSE_TYPE, rad) ?: TestYtelsestype.ORDINÆR_BARNETRYGD
@@ -63,7 +63,7 @@ object OppdragParser {
         }
     }
 
-    private fun mapForventetUtbetalingsperiode(it: Map<String, String>) =
+    private fun mapForventetUtbetalingsperiode(it: Map<String?, String?>) =
         ForventetUtbetalingsperiode(
             erEndringPåEksisterendePeriode = parseBoolean(DomenebegrepUtbetalingsoppdrag.ER_ENDRING, it),
             periodeId = parseLong(DomenebegrepUtbetalingsoppdrag.PERIODE_ID, it),
@@ -81,7 +81,7 @@ object OppdragParser {
                     ?: Utbetalingsperiode.SatsType.MND,
         )
 
-    private fun validerAlleKodeEndringerLike(rader: List<Map<String, String>>) {
+    private fun validerAlleKodeEndringerLike(rader: List<Map<String?, String?>>) {
         rader.map { parseEnum<Utbetalingsoppdrag.KodeEndring>(DomenebegrepUtbetalingsoppdrag.KODE_ENDRING, it) }
             .zipWithNext().forEach {
                 assertThat(it.first).isEqualTo(it.second)
@@ -89,7 +89,7 @@ object OppdragParser {
             }
     }
 
-    private fun parseFødselsnummer(rad: Map<String, String>): String {
+    private fun parseFødselsnummer(rad: Map<String?, String?>): String {
         val id = (parseValgfriInt(DomenebegrepAndeler.IDENT, rad) ?: 1).toString()
         return id.padStart(11, '0')
     }
