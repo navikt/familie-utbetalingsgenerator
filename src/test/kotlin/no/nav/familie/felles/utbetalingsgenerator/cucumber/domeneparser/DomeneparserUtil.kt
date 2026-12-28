@@ -15,6 +15,6 @@ enum class Domenebegrep(override val nøkkel: String) : Domenenøkkel {
 }
 
 object DomeneparserUtil {
-    fun DataTable.groupByBehandlingId(): Map<Long, List<Map<String, String>>> =
+    fun DataTable.groupByBehandlingId(): Map<Long, List<Map<String?, String?>>> =
         this.asMaps().groupBy { rad -> parseLong(Domenebegrep.BEHANDLING_ID, rad) }
 }
